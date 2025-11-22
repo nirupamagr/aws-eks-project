@@ -1,0 +1,23 @@
+name: Deploy Application 
+
+on:
+  push:
+    branches:
+    - main
+
+jobs:
+  build-deploy: 
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: checkout-code
+      uses: actions/checkout@v4
+
+    - name: build the docker image
+      run: docker run -t portfolio-app .
+
+    - name: Push to the registry
+      run: echo "push step placeholder"
+
+    - name: Deploy to Kubernetes
+      run: echo "k8s deploy pplaceholder"
